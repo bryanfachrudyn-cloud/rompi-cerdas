@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rompi Cerdas</title>
+
+  <script type="module">
+
+    // Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getDatabase,
+      ref,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // KONFIG FIREBASE
+    const firebaseConfig = {
+
+      apiKey: "AIzaSyBwaoB7GREA19LcWe-L2uzpGyio5C419qc",
+
+      authDomain: "rompicerdass.firebaseapp.com",
+
+      databaseURL: "https://rompicerdass-default-rtdb.firebaseio.com",
+
+      projectId: "rompicerdass",
+
+      storageBucket: "rompicerdass.appspot.com",
+
+      messagingSenderId: "123456789",
+
+      appId: "1:123:web:123"
+    };
+
+    // INIT
+    const app = initializeApp(firebaseConfig);
+
+    const db = getDatabase(app);
+
+    // REALTIME DATA
+    const dataRef = ref(db, "RompiCerdas");
+
+    onValue(dataRef, (snapshot) => {
+
+      const data = snapshot.val();
+
+      document.getElementById("spo2").innerHTML =
+        data.SpO2 ?? "--";
+
+      document.getElementById("bpm").innerHTML =
+        data.BPM ?? "--";
+
+      document.getElementById("res").innerHTML =
+        data.Resistansi ?? "--";
+
+      document.getElementById("status").innerHTML =
+        data.Status ?? "--";
+    });
+
+  </script>
+
+  <style>
+
+    body{
+      font-family: Arial;
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .card{
+      background:#222;
+      margin:15px;
+      padding:20px;
+      border-radius:15px;
+      font-size:24px;
+    }
+
+    h1{
+      color:#00ffcc;
+    }
+
+    .status{
+      font-size:40px;
+      font-weight:bold;
+      margin-top:20px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>ROMPI CERDAS</h1>
+
+  <div class="card">
+    SpO2 : <span id="spo2">--</span> %
+  </div>
+
+  <div class="card">
+    BPM : <span id="bpm">--</span>
+  </div>
+
+  <div class="card">
+    Resistansi :
+    <span id="res">--</span> MΩ
+  </div>
+
+  <div class="status">
+    <span id="status">--</span>
+  </div>
+
+</body>
+</html>
